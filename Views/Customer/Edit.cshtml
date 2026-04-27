@@ -1,0 +1,64 @@
+@model GlowBeauty.Models.Customer
+
+<h2 class="page-title">Edit Customer</h2>
+
+<form asp-action="Edit" method="post" class="form-card">
+    <input asp-for="Id" type="hidden" />
+
+    <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input asp-for="FullName" class="form-control" />
+        <span asp-validation-for="FullName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Phone Number</label>
+        <input asp-for="PhoneNumber" class="form-control" />
+        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn custom-btn">Update Customer</button>
+    <a asp-action="Index" class="btn back-btn">Back</a>
+</form>
+
+<style>
+    .page-title {
+        color: #b03060;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .form-card {
+        background-color: #fff;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        max-width: 600px;
+    }
+
+    .custom-btn {
+        background-color: #f8c8dc;
+        color: #7a294f;
+        border: none;
+        font-weight: 600;
+        margin-right: 10px;
+    }
+
+    .back-btn {
+        background-color: #f3f3f3;
+        color: #555;
+        border: none;
+    }
+</style>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

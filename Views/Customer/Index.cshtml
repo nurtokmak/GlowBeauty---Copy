@@ -1,0 +1,81 @@
+@model List<GlowBeauty.Models.Customer>
+
+<h2 class="page-title">Customer List</h2>
+
+<p>
+    <a asp-action="Create" class="btn custom-btn">Add New Customer</a>
+</p>
+
+<table class="table custom-table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var c in Model)
+    {
+        <tr>
+            <td>@c.FullName</td>
+            <td>@c.PhoneNumber</td>
+            <td>@c.Email</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-sm action-edit">Edit</a>
+                <a asp-action="Delete" asp-route-id="@c.Id" class="btn btn-sm action-delete"
+                   onclick="return confirm('Are you sure you want to delete this customer?');">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<style>
+    .page-title {
+        color: #b03060;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .custom-btn {
+        background-color: #f8c8dc;
+        color: #7a294f;
+        border: none;
+        font-weight: 600;
+    }
+
+    .custom-btn:hover {
+        background-color: #f4b6cf;
+        color: #7a294f;
+    }
+
+    .custom-table {
+        background-color: white;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .custom-table thead {
+        background-color: #f9dbe8;
+        color: #7a294f;
+    }
+
+    .custom-table th, .custom-table td {
+        vertical-align: middle;
+    }
+
+    .action-edit {
+        background-color: #f9dbe8;
+        color: #7a294f;
+        border: none;
+        margin-right: 5px;
+    }
+
+    .action-delete {
+        background-color: #ffd6de;
+        color: #a61b44;
+        border: none;
+    }
+</style>

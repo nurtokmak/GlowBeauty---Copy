@@ -1,0 +1,80 @@
+@model GlowBeauty.Models.Appointment
+
+<h2 class="page-title">Create Appointment</h2>
+
+<form asp-action="Create" method="post" class="form-card">
+    <div class="mb-3">
+        <label class="form-label">Customer Name</label>
+        <select asp-for="CustomerName" class="form-control">
+            <option value="">Select Customer</option>
+            @foreach (var c in ViewBag.Customers)
+            {
+                <option value="@c.FullName">@c.FullName</option>
+            }
+        </select>
+        <span asp-validation-for="CustomerName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Service Name</label>
+        <select asp-for="ServiceName" class="form-control">
+            <option value="">Select Service</option>
+            @foreach (var s in ViewBag.Services)
+            {
+                <option value="@s.ServiceName">@s.ServiceName - @s.Price₺</option>
+            }
+        </select>
+        <span asp-validation-for="ServiceName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Date</label>
+        <input asp-for="Date" type="date" class="form-control" />
+        <span asp-validation-for="Date" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Time</label>
+        <input asp-for="Time" type="time" class="form-control" />
+        <span asp-validation-for="Time" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn custom-btn">Save Appointment</button>
+    <a asp-action="Index" class="btn back-btn">Back</a>
+</form>
+
+<style>
+    .page-title {
+        color: #b03060;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .form-card {
+        background-color: #fff;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        max-width: 600px;
+    }
+
+    .custom-btn {
+        background-color: #f8c8dc;
+        color: #7a294f;
+        border: none;
+        font-weight: 600;
+        margin-right: 10px;
+    }
+
+    .back-btn {
+        background-color: #f3f3f3;
+        color: #555;
+        border: none;
+    }
+</style>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

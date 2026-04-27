@@ -1,0 +1,137 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    var todayAppointments = ViewBag.TodayAppointments as List<GlowBeauty.Models.Appointment>;
+}
+
+<div class="dashboard-header">
+    <h1>GlowBeauty Dashboard</h1>
+    <p>Welcome to your salon system 💅</p>
+</div>
+
+<div class="row g-4 mt-2">
+    <div class="col-md-4">
+        <div class="dashboard-card stats-card">
+            <h3>Total Customers</h3>
+            <p class="big-number">@ViewBag.TotalCustomers</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="dashboard-card stats-card">
+            <h3>Total Appointments</h3>
+            <p class="big-number">@ViewBag.TotalAppointments</p>
+        </div>
+    </div>
+
+    @if (Context.Session.GetString("Role") == "Admin")
+    {
+        <div class="col-md-4">
+            <div class="dashboard-card stats-card">
+                <h3>Total Revenue</h3>
+                <p class="big-number">@ViewBag.TotalRevenue ₺</p>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="row g-4 mt-3">
+    <div class="col-md-6">
+        <div class="dashboard-card quick-card">
+            <h4>Customer Management</h4>
+            <p>Add or manage customers</p>
+            <a asp-controller="Customer" asp-action="Create" class="btn custom-btn">+ Add Customer</a>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="dashboard-card quick-card">
+            <h4>Appointment Management</h4>
+            <p>Create new appointment</p>
+            <a asp-controller="Appointment" asp-action="Create" class="btn custom-btn">+ Add Appointment</a>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="dashboard-card">
+            <h4>Today's Appointments</h4>
+
+            @if (todayAppointments != null && todayAppointments.Count > 0)
+            {
+                <table class="table mt-3">
+                    <tr>
+                        <th>Customer</th>
+                        <th>Service</th>
+                        <th>Time</th>
+                    </tr>
+
+                    @foreach (var a in todayAppointments)
+                    {
+                        <tr>
+                            <td>@a.CustomerName</td>
+                            <td>@a.ServiceName</td>
+                            <td>@a.Time</td>
+                        </tr>
+                    }
+                </table>
+            }
+            else
+            {
+                <p class="text-muted mt-3">No appointments today.</p>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .dashboard-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .dashboard-header h1 {
+        color: #b03060;
+        font-weight: bold;
+    }
+
+    .dashboard-header p {
+        color: #7a294f;
+    }
+
+    .dashboard-card {
+        background: white;
+        border-radius: 18px;
+        padding: 25px;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+
+    .stats-card {
+        text-align: center;
+        background: linear-gradient(135deg, #ffe3ee, #fff6fa);
+    }
+
+    .big-number {
+        font-size: 42px;
+        font-weight: bold;
+        color: #c2185b;
+    }
+
+    .quick-card h4 {
+        color: #b03060;
+        font-weight: bold;
+    }
+
+    .custom-btn {
+        background-color: #f8c8dc;
+        color: #7a294f;
+        border: none;
+        font-weight: 600;
+        padding: 10px 18px;
+        border-radius: 10px;
+    }
+
+    .custom-btn:hover {
+        background-color: #f4b6cf;
+    }
+</style>

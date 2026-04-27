@@ -1,0 +1,102 @@
+@model GlowBeauty.Models.LoginViewModel
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Login";
+}
+
+<div class="login-wrapper">
+    <div class="login-card">
+        <h2>GlowBeauty Login</h2>
+        <p class="subtitle">Please sign in to continue</p>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">@ViewBag.Error</div>
+        }
+
+        <form asp-action="Login" method="post">
+            <div class="mb-3">
+                <label>Username</label>
+                <input asp-for="Username" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label>Password</label>
+                <input asp-for="Password" type="password" class="form-control" />
+            </div>
+
+            <button type="submit" class="btn login-btn">Login</button>
+        </form>
+
+        <div class="demo-box">
+            <strong>Demo Users:</strong><br />
+            Admin: admin / 1234<br />
+            Staff: staff / 1234
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #ffe3ee, #fff8fb);
+        margin: 0;
+        font-family: Arial;
+    }
+
+    .login-wrapper {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .login-card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        width: 350px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    h2 {
+        color: #b03060;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        color: #7a294f;
+        margin-bottom: 20px;
+    }
+
+    input {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        margin-bottom: 10px;
+    }
+
+    .login-btn {
+        background-color: #f8c8dc;
+        border: none;
+        padding: 10px;
+        width: 100%;
+        color: #7a294f;
+        font-weight: bold;
+        border-radius: 8px;
+    }
+
+    .login-btn:hover {
+        background-color: #f4b6cf;
+    }
+
+    .demo-box {
+        margin-top: 15px;
+        background: #fff5f8;
+        padding: 10px;
+        border-radius: 10px;
+        font-size: 13px;
+        color: #7a294f;
+    }
+</style>

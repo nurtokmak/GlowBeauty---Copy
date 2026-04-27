@@ -1,0 +1,82 @@
+@model List<GlowBeauty.Models.Appointment>
+
+@{
+    var services = GlowBeauty.Controllers.AppointmentController.GetServices();
+}
+
+<h2 class="page-title">Appointments</h2>
+
+<p>
+    <a asp-action="Create" class="btn custom-btn">Add Appointment</a>
+</p>
+
+<table class="table custom-table">
+    <thead>
+        <tr>
+            <th>Customer</th>
+            <th>Service</th>
+            <th>Date</th>
+            <th>Time</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var a in Model)
+    {
+        <tr>
+            <td>@a.CustomerName</td>
+            <td>
+                @{
+                    var service = services.FirstOrDefault(s => s.ServiceName == a.ServiceName);
+                }
+
+                @if (service != null)
+                {
+                    @($"{service.ServiceName} - {service.Price}₺")
+                }
+                else
+                {
+                    @a.ServiceName
+                }
+            </td>
+            <td>@a.Date.ToString("dd.MM.yyyy")</td>
+            <td>@a.Time</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<style>
+    .page-title {
+        color: #b03060;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .custom-btn {
+        background-color: #f8c8dc;
+        color: #7a294f;
+        border: none;
+        font-weight: 600;
+    }
+
+    .custom-btn:hover {
+        background-color: #f4b6cf;
+        color: #7a294f;
+    }
+
+    .custom-table {
+        background-color: white;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .custom-table thead {
+        background-color: #f9dbe8;
+        color: #7a294f;
+    }
+
+    .custom-table th,
+    .custom-table td {
+        vertical-align: middle;
+    }
+</style>
